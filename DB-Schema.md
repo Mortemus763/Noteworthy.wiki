@@ -1,2 +1,4 @@
 
-![Schema](https://github.com/user-attachments/assets/cebd325c-1c68-406c-a6b5-c8bf87519f6b)
+![DB Schema](https://github.com/user-attachments/assets/d7455e41-6101-4bb1-84f0-be97a13b9f83)
+
+
