@@ -4,7 +4,7 @@
 
 ### **Sign Up**
 As an unregistered and unauthorized user, I want to be able to sign up for the website via a sign-up form.
-- When I'm on the `/signup` page:
+- When I'm on the `/signup` page(module):
   - I would like to be able to enter my email, username, and preferred password on a clearly laid-out form.
   - I would like the website to log me in upon successful completion of the sign-up form.
 - **So that** I can seamlessly access the site's functionality.
@@ -16,7 +16,7 @@ As an unregistered and unauthorized user, I want to be able to sign up for the w
 
 ### **Log In**
 As a registered and unauthorized user, I want to be able to log in to the website via a log-in form.
-- When I'm on the `/login` page:
+- When I'm on the `/login` page(module):
   - I would like to be able to enter my email and password on a clearly laid-out form.
   - I would like the website to log me in upon successful completion of the log-in form.
 - **So that** I can seamlessly access the site's functionality.
@@ -72,7 +72,7 @@ As a logged-in user, I want to be able to edit the title and description of my n
 
 ### **Delete Notebooks**
 As a logged-in user, I want to be able to delete a notebook.
-- When I'm on the `/notebooks/:id` page:
+- When I'm on the `/notebooks/:id` page(module):
   - I can click a **Delete** button to permanently remove the notebook and its associated notes.
 - **So that** I can remove unnecessary or outdated notebooks.
 
@@ -82,7 +82,7 @@ As a logged-in user, I want to be able to delete a notebook.
 
 ### **Create Notes**
 As a logged-in user, I want to be able to create notes with a title and text content.
-- When I'm on the `/notes/new` page:
+- When I'm on the `/notes/new` page(module):
   - I can create a new note by providing a title and adding text content.
   - I can assign the note to one or more notebooks.
   - I can add tags to the note.
@@ -109,7 +109,7 @@ As a logged-in user, I want to be able to edit the title, content, and tags of m
 
 ### **Delete Notes**
 As a logged-in user, I want to be able to delete a note.
-- When I'm on the `/notes/:id` page:
+- When I'm on the `/notes/:id` page(module):
   - I can click a **Delete** button to permanently remove the note.
 - **So that** I can remove unnecessary or outdated notes.
 
@@ -128,7 +128,7 @@ As a logged-in user, I want to be able to add unique tags to my notes.
 
 ### **View Tags**
 As a logged-in user, I want to view all my tags and the notes associated with them.
-- When I'm on the `/tags` page:
+- When I'm on the `/tags` page(module):
   - I can see a list of all my tags.
   - I can click on a tag to view all notes associated with it.
 - **So that** I can easily find notes by category.
@@ -155,7 +155,7 @@ As a logged-in user, I want to be able to delete a tag.
 
 ### **Create Tasks**
 As a logged-in user, I want to be able to create tasks and post them to the main homepage.
-- When I'm on the `/tasks/new` page:
+- When I'm on the `/tasks/new` page(module):
   - I can create a new task by providing a title, description, and due date.
   - The task will be displayed on the main homepage.
 - **So that** I can keep track of my to-do items.
@@ -180,7 +180,7 @@ As a logged-in user, I want to be able to edit the details of my tasks.
 
 ### **Delete Tasks**
 As a logged-in user, I want to be able to delete a task.
-- When I'm on the `/tasks/:id` page:
+- When I'm on the `/tasks/:id` page(module):
   - I can click a **Delete** button to permanently remove the task.
 - **So that** I can remove completed or unnecessary tasks.
 
