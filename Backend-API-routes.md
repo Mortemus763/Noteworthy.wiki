@@ -20,12 +20,12 @@ Returns all the notebooks owned by the current user.
 - **Status Code**: `200`
 - **Headers**:
   ```json
-  Content-Type: application/json
+  - Content-Type: application/json
   ```
 Body:
 
 ```json
-Copy
+
 {
   "Notebooks": [
     {
@@ -50,12 +50,12 @@ Creates and returns a new notebook.
 - **Route Path**: `/api/notebooks`
 - **Headers**:
   ```json
-  Content-Type: application/json
+  - Content-Type: application/json
   ```
 Body:
 
 ```json
-Copy
+
 {
   "name": "Work Notes"
 }
@@ -67,14 +67,14 @@ Status Code: 201
 Headers:
 
 ```json
-Copy
-Content-Type: application/json
+
+- Content-Type: application/json
 
 ```
 Body:
 
 ```json
-Copy
+
 {
   "id": 1,
   "name": "Work Notes",
@@ -96,13 +96,13 @@ Updates and returns an existing notebook.
 - **Route Path**: `/api/notebooks/:notebookId`
 - **Headers**:
   ```json
-  Content-Type: application/json
+  - Content-Type: application/json
   ```
 
 Body:
 
 ```json
-Copy
+
 {
   "name": "Updated Work Notes"
 }
@@ -115,14 +115,14 @@ Status Code: 200
 Headers:
 
 ```json
-Copy
-Content-Type: application/json
+
+- Content-Type: application/json
 ```
 
 Body:
 
 ```json
-Copy
+
 {
   "id": 1,
   "name": "Updated Work Notes",
@@ -139,14 +139,14 @@ Status Code: 404
 Headers:
 
 ```json
-Copy
-Content-Type: application/json
+
+- Content-Type: application/jsonn
 ```
 
 Body:
 
 ```json
-Copy
+
 {
   "message": "Notebook couldn't be found"
 }
@@ -506,4 +506,3 @@ Deletes an existing task.
     "tags": ["string"]
   }
   ```
-
