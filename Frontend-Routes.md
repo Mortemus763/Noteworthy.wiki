@@ -1,184 +1,169 @@
-# Frontend API Routes for NoteWorthy
-
-## Users
-
-### 1. Sign Up
-- **Route**: `/signup`
-- **Description**: Allows unregistered users to sign up for the website.
-- **Functionality**:
-  - Users can enter their email, username, and password.
-  - Successful sign-up logs the user in automatically.
-  - Invalid data displays validation errors and repopulates valid fields (except password).
-
----
-
-### 2. Log In
-- **Route**: `/login`
-- **Description**: Allows registered users to log in to the website.
-- **Functionality**:
-  - Users can enter their email and password.
-  - Successful login grants access to the site's functionality.
-  - Invalid data displays validation errors and repopulates valid fields (except password).
-
----
-
-### 3. Demo User
-- **Routes**: `/signup` and `/login`
-- **Description**: Allows unregistered users to access the site as a guest.
-- **Functionality**:
-  - A "Demo User" button logs the user in as a guest.
-  - Grants access to all site features without requiring credentials.
-
----
-
-### 4. Log Out
-- **Route**: Accessible from any page (via navigation bar)
-- **Description**: Allows logged-in users to log out.
-- **Functionality**:
-  - Clicking the "Log Out" button logs the user out.
-  - Redirects to a page displaying recent Notes or Tasks.
-
----
+# Frontend API Routes for NoteWorthy (Nested Structure)
 
 ## Notebooks
 
 ### 1. Create Notebooks
-- **Route**: `/notebooks`
+- **Route**: `/notebooks/new`
 - **Description**: Allows logged-in users to create new notebooks.
 - **Functionality**:
   - Users can provide a title and optional description.
-  - Notebooks can contain multiple notes.
 
 ---
 
-### 2. View Notebooks
+### 2. View All Notebooks
 - **Route**: `/notebooks`
-- **Description**: Allows logged-in users to view all their notebooks and associated notes.
+- **Description**: Allows logged-in users to view all their notebooks.
 - **Functionality**:
   - Displays a list of all notebooks.
-  - Clicking a notebook shows its associated notes.
 
 ---
 
-### 3. Edit Notebooks
-- **Route**: `/notebooks/:id`
+### 3. View a Specific Notebook
+- **Route**: `/notebooks/:notebookId`
+- **Description**: Allows logged-in users to view a specific notebook and its contents.
+- **Functionality**:
+  - Displays the notebook's details, including associated notes, tasks, and tags.
+
+---
+
+### 4. Edit a Notebook
+- **Route**: `/notebooks/:notebookId/edit`
 - **Description**: Allows logged-in users to edit notebook details.
 - **Functionality**:
   - Users can update the title or description of a notebook.
 
 ---
 
-### 4. Delete Notebooks
-- **Route**: `/notebooks/:id`
+### 5. Delete a Notebook
+- **Route**: `/notebooks/:notebookId/delete`
 - **Description**: Allows logged-in users to delete a notebook.
 - **Functionality**:
-  - Clicking "Delete" removes the notebook and its associated notes permanently.
+  - Clicking "Delete" removes the notebook and all its associated notes, tasks, and tags.
 
 ---
 
-## Notes
+## Notes (Nested under Notebooks)
 
-### 1. Create Notes
-- **Route**: `/notes/new`
-- **Description**: Allows logged-in users to create new notes.
+### 1. Create a Note
+- **Route**: `/notebooks/:notebookId/notes/new`
+- **Description**: Allows logged-in users to create new notes within a notebook.
 - **Functionality**:
-  - Users can provide a title, text content, and assign the note to one or more notebooks.
-  - Tags can be added to the note.
+  - Users can provide a title, text content, and assign tags.
 
 ---
 
-### 2. View Notes
-- **Route**: `/notes`
-- **Description**: Allows logged-in users to view all their notes.
+### 2. View All Notes in a Notebook
+- **Route**: `/notebooks/:notebookId/notes`
+- **Description**: Allows logged-in users to view all notes within a notebook.
 - **Functionality**:
-  - Displays a list of notes with titles, associated notebooks, and tags.
-  - Clicking a note shows its full content.
+  - Displays a list of notes with titles and tags.
 
 ---
 
-### 3. Edit Notes
-- **Route**: `/notes/:id`
+### 3. View a Specific Note
+- **Route**: `/notebooks/:notebookId/notes/:noteId`
+- **Description**: Allows logged-in users to view a specific note.
+- **Functionality**:
+  - Displays the note's full content and associated tags.
+
+---
+
+### 4. Edit a Note
+- **Route**: `/notebooks/:notebookId/notes/:noteId/edit`
 - **Description**: Allows logged-in users to edit note details.
 - **Functionality**:
   - Users can update the title, content, or tags of a note.
 
 ---
 
-### 4. Delete Notes
-- **Route**: `/notes/:id`
+### 5. Delete a Note
+- **Route**: `/notebooks/:notebookId/notes/:noteId/delete`
 - **Description**: Allows logged-in users to delete a note.
 - **Functionality**:
   - Clicking "Delete" removes the note permanently.
 
 ---
 
-## Tags
+## Tasks (Nested under Notebooks)
 
-### 1. Create Tags
-- **Routes**: `/notes/new` and `/notes/:id` (edit)
-- **Description**: Allows logged-in users to add tags to notes.
-- **Functionality**:
-  - Users can add one or more unique tags to a note.
-  - Tags can be reused across multiple notes.
-
----
-
-### 2. View Tags
-- **Route**: `/tags`
-- **Description**: Allows logged-in users to view all tags and associated notes.
-- **Functionality**:
-  - Displays a list of all tags.
-  - Clicking a tag shows all notes associated with it.
-
----
-
-### 3. Edit Tags
-- **Route**: `/tags/:id`
-- **Description**: Allows logged-in users to edit tag names.
-- **Functionality**:
-  - Users can update the name of a tag.
-
----
-
-### 4. Delete Tags
-- **Route**: `/tags/:id`
-- **Description**: Allows logged-in users to delete a tag.
-- **Functionality**:
-  - Clicking "Delete" removes the tag permanently.
-
----
-
-## Tasks
-
-### 1. Create Tasks
-- **Route**: `/tasks/new`
-- **Description**: Allows logged-in users to create new tasks.
+### 1. Create a Task
+- **Route**: `/notebooks/:notebookId/tasks/new`
+- **Description**: Allows logged-in users to create new tasks within a notebook.
 - **Functionality**:
   - Users can provide a title, description, and due date.
-  - Tasks are displayed on the main homepage.
 
 ---
 
-### 2. View Tasks
-- **Route**: `/home`
-- **Description**: Allows logged-in users to view all their tasks.
+### 2. View All Tasks in a Notebook
+- **Route**: `/notebooks/:notebookId/tasks`
+- **Description**: Allows logged-in users to view all tasks within a notebook.
 - **Functionality**:
   - Displays a list of tasks with titles, descriptions, and due dates.
 
 ---
 
-### 3. Edit Tasks
-- **Route**: `/tasks/:id`
+### 3. View a Specific Task
+- **Route**: `/notebooks/:notebookId/tasks/:taskId`
+- **Description**: Allows logged-in users to view a specific task.
+- **Functionality**:
+  - Displays the task's full details.
+
+---
+
+### 4. Edit a Task
+- **Route**: `/notebooks/:notebookId/tasks/:taskId/edit`
 - **Description**: Allows logged-in users to edit task details.
 - **Functionality**:
   - Users can update the title, description, or due date of a task.
 
 ---
 
-### 4. Delete Tasks
-- **Route**: `/tasks/:id`
+### 5. Delete a Task
+- **Route**: `/notebooks/:notebookId/tasks/:taskId/delete`
 - **Description**: Allows logged-in users to delete a task.
 - **Functionality**:
   - Clicking "Delete" removes the task permanently.
+
+---
+
+## Tags (Nested under Notebooks)
+
+### 1. Create a Tag
+- **Route**: `/notebooks/:notebookId/tags/new`
+- **Description**: Allows logged-in users to create new tags within a notebook.
+- **Functionality**:
+  - Users can provide a name for the tag.
+
+---
+
+### 2. View All Tags in a Notebook
+- **Route**: `/notebooks/:notebookId/tags`
+- **Description**: Allows logged-in users to view all tags within a notebook.
+- **Functionality**:
+  - Displays a list of tags and associated notes.
+
+---
+
+### 3. View a Specific Tag
+- **Route**: `/notebooks/:notebookId/tags/:tagId`
+- **Description**: Allows logged-in users to view a specific tag.
+- **Functionality**:
+  - Displays all notes associated with the tag.
+
+---
+
+### 4. Edit a Tag
+- **Route**: `/notebooks/:notebookId/tags/:tagId/edit`
+- **Description**: Allows logged-in users to edit tag details.
+- **Functionality**:
+  - Users can update the name of the tag.
+
+---
+
+### 5. Delete a Tag
+- **Route**: `/notebooks/:notebookId/tags/:tagId/delete`
+- **Description**: Allows logged-in users to delete a tag.
+- **Functionality**:
+  - Clicking "Delete" removes the tag permanently.
 
 ---
