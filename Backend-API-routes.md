@@ -19,9 +19,9 @@ Returns all the notebooks owned by the current user.
 
 - **Status Code**: `200`
 - **Headers**:
-  ```json
+ 
   - Content-Type: application/json
-  ```
+
 Body:
 
 ```json
@@ -49,9 +49,9 @@ Creates and returns a new notebook.
 - **Method**: `POST`
 - **Route Path**: `/api/notebooks`
 - **Headers**:
-  ```json
+  
   - Content-Type: application/json
-  ```
+ 
 Body:
 
 ```json
@@ -66,11 +66,11 @@ Status Code: 201
 
 Headers:
 
-```json
+
 
 - Content-Type: application/json
 
-```
+
 Body:
 
 ```json
@@ -95,9 +95,9 @@ Updates and returns an existing notebook.
 - **Method**: `PUT`
 - **Route Path**: `/api/notebooks/:notebookId`
 - **Headers**:
-  ```json
+  
   - Content-Type: application/json
-  ```
+  
 
 Body:
 
@@ -114,10 +114,10 @@ Status Code: 200
 
 Headers:
 
-```json
+
 
 - Content-Type: application/json
-```
+
 
 Body:
 
@@ -138,10 +138,10 @@ Status Code: 404
 
 Headers:
 
-```json
+
 
 - Content-Type: application/jsonn
-```
+
 
 Body:
 
@@ -168,13 +168,13 @@ Deletes an existing notebook.
 
 - **Status Code**: `200`
 - **Headers**:
-  ```json
+
   Content-Type: application/json
-  ```
+
 Body:
 
 ```json
-Copy
+
 {
   "message": "Successfully deleted"
 }
@@ -185,15 +185,15 @@ Status Code: 404
 
 Headers:
 
-```json
-Copy
+
+
 Content-Type: application/json
-```
+
 
 Body:
 
 ```json
-Copy
+
 {
   "message": "Notebook couldn't be found"
 }
