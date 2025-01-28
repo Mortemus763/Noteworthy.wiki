@@ -4,7 +4,7 @@
 
 ---
 
-### 1. Get All Notebooks
+### Get All Notebooks
 Returns all the notebooks owned by the current user.
 
 - **Require Authentication**: `true`
@@ -39,7 +39,7 @@ Body:
 }
 ```
 
-### 2. Create a Notebook
+### Create a Notebook
 Creates and returns a new notebook.
 
 - **Require Authentication**: `true`
@@ -84,7 +84,7 @@ Body:
 }
 ```
 
-### 3. Edit a Notebook
+### Edit a Notebook
 Updates and returns an existing notebook.
 
 - **Require Authentication**: `true`
@@ -152,7 +152,7 @@ Body:
 }
 ```
 
-### 4. Delete a Notebook
+### Delete a Notebook
 Deletes an existing notebook.
 
 - **Require Authentication**: `true`
@@ -198,6 +198,191 @@ Body:
   "message": "Notebook couldn't be found"
 }
 ```
+## Notes
+
+### Get all user's notes
+
+Returns all the notes belonging to the user.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/notes/current
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Notes": [
+        {
+          "id": 1,
+          "title": "Example",
+          "content": "This is an example",
+          "notebook_id": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        },
+        {
+          "id": 2,
+          "title": "Example 2",
+          "content": "This is another example",
+          "notebook_id": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
+
+### Create a Note
+
+Creates and returns a new note.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/notes/new
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+          "title": "Example",
+          "content": "This is an example",
+          "notebook_id": 1,
+        }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "title": "Example",
+        "content": "This is an example",
+        "notebook_id": 1,
+        "createdAt": "2021-11-19 20:39:36",
+        "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+GET api/notes/:notebookId - gets all notes for a notebook
+
+### Get details of a Note from an id
+
+Returns the details of a note specified by its id.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/notes/:noteId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Notes": [
+        {
+          "id": 1,
+          "title": "Example",
+          "content": "This is an example",
+          "notebook_id": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "Tags": [
+            {
+                "id": 1,
+                "name": "example"
+            }
+          ]
+        }
+      ]
+    }
+
+GET api/notes/tagId - gets notes with specified tag ID
+
+### Edit a Note
+
+Updates and returns an existing note.
+
+- Require Authentication: true
+- Require proper authorization: Note must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/notes/:noteId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+    {
+          "title": "Example",
+          "content": "This is an example",
+          "notebook_id": 1,
+        }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "id": 1,
+        "title": "Example",
+        "content": "This is an example",
+        "notebook_id": 1,
+        "createdAt": "2021-11-19 20:39:36",
+        "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+### Delete a Note
+
+Deletes an existing note.
+
+- Require Authentication: true
+- Require proper authorization: Note must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/notes/:noteId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
 ## Tasks
 
 ### Get all user's tasks
