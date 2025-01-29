@@ -685,9 +685,9 @@ Deletes an existing task.
     }
     ```
 
-### Tags API Routes
+## Tags API Routes
 
-#### Get All Tags on a Note
+### Get All Tags on a Note
 
 **GET** `/api/tags/:noteId`
 
@@ -700,7 +700,7 @@ Deletes an existing task.
   ]
   ```
 
-#### Add Tag to a Note
+### Add Tag to a Note
 
 **POST** `/api/tags/:noteId`
 
@@ -720,7 +720,7 @@ Deletes an existing task.
   }
   ```
 
-#### Delete Tag from a Note
+### Delete Tag from a Note
 
 **DELETE** `/api/tags/:noteId`
 
