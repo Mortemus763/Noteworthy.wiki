@@ -278,7 +278,36 @@ Creates and returns a new note.
     }
     ```
 
-GET api/notes/:notebookId - gets all notes for a notebook
+### Get all notes in a notebook
+
+Returns all the notes belonging to the specified notebook.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/notes/notebookId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Notes": [
+        {
+          "id": 1,
+          "title": "Example",
+          "content": "This is an example",
+          "notebook_id": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        },
+      ]
+    }
+    ```
 
 ### Get details of a Note from an id
 
@@ -316,7 +345,26 @@ Returns the details of a note specified by its id.
       ]
     }
 
-GET api/notes/tagId - gets notes with specified tag ID
+### Get notes with tagId
+
+Returns the notes with the specified tag ID.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * Route path: /api/notes/:tagId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "notes": [1, 2, 3]
+    }
 
 ### Edit a Note
 
