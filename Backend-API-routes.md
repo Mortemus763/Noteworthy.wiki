@@ -482,7 +482,7 @@ Returns all the tasks assigned to a notebook.
 - Request
 
   - Method: GET
-  - URL: /api/notebooks/:notebookId/tasks
+  - URL: /api/tasks/notebook/:notebookId
   - Body: none
 
 - Successful Response
